@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSA & FSA Planner 2027 — Free</title>
+<meta name="description" content="Compare 2026 vs 2027 HSA and FSA limits, work out your remaining HSA room, and see how much FSA money is at risk before 31 December.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Retirement 2027 Planner</a><span>Free 2027 retirement &amp; tax tools — no sign-up needed</span></header>
+<main>
+<div class="disclaimer">&#9888;&#65039; Educational only, not financial advice.</div>
+<h1>HSA & FSA planner</h1>
+<p class="lead">Check your 2027 HSA contribution room and see how much of your health FSA is left — and how much you could lose on 31 December.</p>
+
+<div class="card">
+<label for="year">Tax year</label>
+<select id="year"><option value="2026">2026</option><option value="2027" selected>2027</option></select>
+<label for="coverage">HSA coverage</label>
+<select id="coverage"><option value="self">Self-only HDHP coverage</option><option value="family">Family HDHP coverage</option></select>
+<label for="age">Your age</label>
+<input type="number" id="age" value="55" min="18" max="100">
+<label for="hsa">HSA contributions already made this year ($)</label>
+<input type="number" id="hsa" value="2000" min="0" step="100">
+<label for="fsa">Health FSA elected this year ($)</label>
+<input type="number" id="fsa" value="3500" min="0" step="100">
+<label for="spent">Health FSA spent so far ($)</label>
+<input type="number" id="spent" value="2900" min="0" step="100">
+<button id="calc">Plan my HSA &amp; FSA</button>
+</div>
+<div class="result" id="result"></div>
+<h2>How it works</h2>
+<p>An <strong>HSA</strong> goes with a high-deductible health plan (HDHP). For 2027 the contribution limit is <strong>$4,500 self-only / $9,000 family</strong> (2026: $4,400 / $8,750), plus a <strong>$1,000 catch-up</strong> from age 55 (IRS Rev. Proc. 2026-35 / IR-2026-133). HSA money rolls over year to year and stays yours if you change jobs. A <strong>health FSA</strong> is use-it-or-lose-it: for 2027 you may elect up to <strong>$3,500</strong> (2026: $3,400), and money left unspent at 31 December is lost unless your plan allows a carryover — at most <strong>$700</strong> into 2027 (2026: $680) — or a grace period to 15 March. A plan offers one or the other, not both. Unlike an HSA, FSA money does not roll over freely, and IRA/HSA contributions for the year can wait until 15 April of the following year, while FSA spending ends 31 December.</p>
+<h2>2026 vs 2027 limits</h2>
+<table>
+<tr><th>Limit</th><th class="num">2026</th><th class="num">2027</th></tr>
+<tr><td>HSA, self-only</td><td class="num">$4,400</td><td class="num">$4,500</td></tr>
+<tr><td>HSA, family</td><td class="num">$8,750</td><td class="num">$9,000</td></tr>
+<tr><td>HSA catch-up, age 55+</td><td class="num">$1,000</td><td class="num">$1,000</td></tr>
+<tr><td>Health FSA election</td><td class="num">$3,400</td><td class="num">$3,500</td></tr>
+<tr><td>FSA carryover maximum</td><td class="num">$680</td><td class="num">$700</td></tr>
+</table>
+<h2>Worked example</h2>
+<p>Ana is 55 with family HDHP coverage in 2027. Her HSA limit is $9,000 + $1,000 = <strong>$10,000</strong>. She has already contributed $2,000, so she has <strong>$8,000</strong> of room left. She elected the full $3,500 health FSA and has spent $2,900, leaving $600 — all of it carries over, because $600 is under the $700 carryover maximum. If she had $1,500 left, only $700 would carry over and <strong>$800 would be lost</strong> (unless her plan uses a grace period instead).</p>
+<h2>Frequently asked questions</h2><ul class="faq"><li><strong>What is the FSA deadline?</strong><br>Your health FSA is use-it-or-lose-it by 31 December. If your plan allows a carryover, up to $700 (2027) moves into next year; if it allows a grace period instead, you get until 15 March. Check which one your plan offers.</li><li><strong>Can I have an HSA and an FSA at the same time?</strong><br>Usually not a general-purpose FSA — it would disqualify the HSA. A limited-purpose FSA (dental and vision only) can pair with an HSA.</li><li><strong>Does HSA money expire?</strong><br>No. HSA funds roll over every year, stay yours if you change jobs or retire, and can be used for qualified medical expenses at any age.</li><li><strong>When is the HSA contribution deadline?</strong><br>HSA contributions for a tax year can be made until 15 April of the following year, the same as IRA contributions.</li><li><strong>What counts as a qualified medical expense?</strong><br>The IRS list in Publication 502 — doctor and dentist visits, prescriptions, glasses, and many other costs. Cosmetic procedures generally do not count.</li></ul><h2>Sources</h2><ul class="sources"><li>IRS Rev. Proc. 2026-35 (5 Nov 2026), announced in IR-2026-133 — 2027 HSA limits $4,500 / $9,000 and FSA limit $3,500, carryover $700.</li><li>IRS Rev. Proc. 2025-32 — 2026 HSA limits $4,400 / $8,750, FSA $3,400, carryover $680.</li><li>IRS Publication 969 — HSA and FSA rules, carryover vs grace period, qualified expenses.</li></ul>
+</main>
+<footer><p><strong>Educational only, not financial advice.</strong> Figures are from the IRS and SSA sources cited on each page. Check the official source before acting.</p><p><a href="index.html">&larr; Back to all 2027 retirement tools</a></p></footer>
+<script src="tools.js"></script>
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var year = parseInt(document.getElementById('year').value, 10);
+  var cov = document.getElementById('coverage').value;
+  var age = parseInt(document.getElementById('age').value, 10);
+  var hsaIn = parseFloat(document.getElementById('hsa').value) || 0;
+  var fsaIn = parseFloat(document.getElementById('fsa').value) || 0;
+  var spent = parseFloat(document.getElementById('spent').value) || 0;
+  var r = document.getElementById('result');
+  if (isNaN(age) || age < 18) { r.innerHTML = '<p>Please enter an age of 18 or over.</p>'; r.classList.add('show'); return; }
+  var h = RetirementTools.hsaRoom(cov, age, year);
+  var f = RetirementTools.fsaSpendDown(fsaIn, spent, year);
+  var hsaLeft = Math.max(0, h.total - hsaIn);
+  r.innerHTML = '<h3>HSA (' + year + ', ' + (cov === 'family' ? 'family' : 'self-only') + ' coverage)</h3>'
+    + '<p>Limit: ' + RetirementTools.money(h.total) + ' (base ' + RetirementTools.money(h.base) + (h.catchUp ? ' + $1,000 age-55 catch-up' : '') + '). You have contributed ' + RetirementTools.money(hsaIn) + '.</p>'
+    + '<div class="big">' + RetirementTools.money(hsaLeft) + ' <small>of HSA room left</small></div>'
+    + '<h3>Health FSA (' + year + ')</h3>'
+    + '<p>Unspent: <strong>' + RetirementTools.money(f.remaining) + '</strong>. Up to ' + RetirementTools.money(f.carryoverMax) + ' can carry over, so <strong>' + RetirementTools.money(f.carryover) + '</strong> carries over and <strong>' + RetirementTools.money(f.atRisk) + '</strong> is at risk if your plan has no grace period.</p>'
+    + '<p class="hint">FSA is use-it-or-lose-it by 31 December. Your plan offers a carryover OR a grace period to 15 March, not both — check your plan documents.</p>';
+  r.classList.add('show');
+});
+</script>
+</body>
+</html>

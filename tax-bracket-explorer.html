@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 Federal Tax Bracket Explorer — Free</title>
+<meta name="description" content="Enter your income and filing status to see your 2027 marginal tax bracket, federal tax and effective rate. Official IRS Rev. Proc. 2026-35 figures.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Retirement 2027 Planner</a><span>Free 2027 retirement &amp; tax tools — no sign-up needed</span></header>
+<main>
+<div class="disclaimer">&#9888;&#65039; Educational only, not financial advice.</div>
+<h1>2027 tax bracket explorer</h1>
+<p class="lead">Enter your income and filing status to see your marginal bracket, your federal income tax, and your effective tax rate for 2026 or 2027.</p>
+
+<div class="card">
+<label for="income">Your gross income for the year ($)</label>
+<input type="number" id="income" value="60000" min="0" step="1000">
+<label for="status">Filing status</label>
+<select id="status"><option value="single">Single</option><option value="joint">Married filing jointly</option><option value="head">Head of household</option><option value="separate">Married filing separately</option></select>
+<label for="year">Tax year</label>
+<select id="year"><option value="2026">2026</option><option value="2027" selected>2027</option></select>
+<button id="calc">Work out my tax</button>
+</div>
+<div class="result" id="result"></div>
+<h2>How it works</h2>
+<p>Federal income tax is worked out in three steps. First, subtract the <strong>standard deduction</strong> from your gross income — $16,600 single / $33,200 joint / $24,925 head of household in 2027 (2026: $16,100 / $32,200 / $24,150). What is left is your <strong>taxable income</strong>. Second, apply the tax brackets to that taxable income: each rate applies only to the slice of income inside its range, so moving into a higher bracket never taxes your whole income at the higher rate. Third, your <strong>marginal rate</strong> is the rate on your next dollar, and your <strong>effective rate</strong> is total tax divided by gross income. The seven rates — 10%, 12%, 22%, 24%, 32%, 35%, 37% — are unchanged from 2026 to 2027; only the thresholds and the standard deduction rise with inflation (IRS Rev. Proc. 2026-35, 5 Nov 2026, announced in IR-2026-133).</p>
+<h2>2027 federal tax brackets (taxable income)</h2>
+<table>
+<tr><th>Rate</th><th class="num">Single</th><th class="num">Joint</th><th class="num">Head of household</th><th class="num">Separate</th></tr>
+<tr><td>10%</td><td class="num">to $12,800</td><td class="num">to $25,600</td><td class="num">to $18,250</td><td class="num">to $12,800</td></tr>
+<tr><td>12%</td><td class="num">$52,025</td><td class="num">$104,050</td><td class="num">$69,650</td><td class="num">$52,025</td></tr>
+<tr><td>22%</td><td class="num">$109,125</td><td class="num">$218,250</td><td class="num">$109,100</td><td class="num">$109,125</td></tr>
+<tr><td>24%</td><td class="num">$208,325</td><td class="num">$416,650</td><td class="num">$208,300</td><td class="num">$208,325</td></tr>
+<tr><td>32%</td><td class="num">$264,550</td><td class="num">$529,100</td><td class="num">$264,550</td><td class="num">$264,550</td></tr>
+<tr><td>35%</td><td class="num">$661,375</td><td class="num">$793,650</td><td class="num">$661,350</td><td class="num">$396,825</td></tr>
+<tr><td>37%</td><td class="num">over $661,375</td><td class="num">over $793,650</td><td class="num">over $661,350</td><td class="num">over $396,825</td></tr>
+</table>
+<p class="hint">Source: IRS Rev. Proc. 2026-35, section 3.01, Tables 1–4. Figures are the top of each bracket; each range starts just above the previous top.</p>
+<h2>Worked example</h2>
+<p>A single filer earns $60,000 in 2027. Standard deduction $16,600 leaves $43,400 of taxable income. Tax: 10% of the first $12,800 ($1,280) + 12% of the next $30,600 ($3,672) = <strong>$4,952</strong>. Marginal rate 12%; effective rate $4,952 &divide; $60,000 = 8.3%. A married couple filing jointly on $120,000 owes $9,904 on $86,800 of taxable income — marginal rate 12%, effective rate 8.3%.</p>
+<h2>Frequently asked questions</h2><ul class="faq"><li><strong>What is the difference between marginal and effective tax rate?</strong><br>Your marginal rate is the rate on your next dollar of income. Your effective rate is your total tax divided by your total income — it is always lower than your marginal rate, because the lower brackets tax part of your income first.</li><li><strong>Are the 2027 brackets for the tax return I file in 2027?</strong><br>No. The return you file in early 2027 covers 2026 income and uses the 2026 brackets. The 2027 brackets apply to income earned in 2027, reported in early 2028.</li><li><strong>Does this include state tax, Social Security or Medicare tax?</strong><br>No. This is federal income tax only, using the standard deduction. It does not include state tax, payroll taxes, credits, or the net investment income tax.</li><li><strong>What if I itemize instead of taking the standard deduction?</strong><br>Then your taxable income is gross income minus your itemized deductions instead. This tool uses the standard deduction, which most filers take.</li><li><strong>What is the standard deduction for 2027?</strong><br>$16,600 single and married filing separately, $33,200 married filing jointly, $24,925 head of household — IRS Rev. Proc. 2026-35, section 3.15.</li></ul><h2>Sources</h2><ul class="sources"><li>IRS Rev. Proc. 2026-35, section 3.01 (tax rate tables) and section 3.15 (standard deduction), 5 Nov 2026, announced in news release IR-2026-133.</li><li>IRS Rev. Proc. 2025-32 — 2026 brackets and standard deduction for comparison.</li></ul>
+</main>
+<footer><p><strong>Educational only, not financial advice.</strong> Figures are from the IRS and SSA sources cited on each page. Check the official source before acting.</p><p><a href="index.html">&larr; Back to all 2027 retirement tools</a></p></footer>
+<script src="tools.js"></script>
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var income = parseFloat(document.getElementById('income').value);
+  var status = document.getElementById('status').value;
+  var year = parseInt(document.getElementById('year').value, 10);
+  var r = document.getElementById('result');
+  if (isNaN(income) || income < 0) { r.innerHTML = '<p>Please enter an income of $0 or more.</p>'; r.classList.add('show'); return; }
+  var v = RetirementTools.federalTax(income, status, year);
+  var eff = (v.effectiveRate * 100).toFixed(1);
+  r.innerHTML = '<p>Federal income tax, ' + year + ' (' + status + '):</p>'
+    + '<div class="big">' + RetirementTools.money(v.tax) + ' <small>tax on ' + RetirementTools.money(v.gross) + ' gross income</small></div>'
+    + '<table><tr><th></th><th class="num">Amount</th></tr>'
+    + '<tr><td>Gross income</td><td class="num">' + RetirementTools.money(v.gross) + '</td></tr>'
+    + '<tr><td>Standard deduction</td><td class="num">&minus;' + RetirementTools.money(v.standardDeduction) + '</td></tr>'
+    + '<tr><td>Taxable income</td><td class="num">' + RetirementTools.money(v.taxable) + '</td></tr>'
+    + '<tr><td>Federal income tax</td><td class="num"><strong>' + RetirementTools.money(v.tax) + '</strong></td></tr>'
+    + '<tr><td>Marginal rate (on your next dollar)</td><td class="num">' + Math.round(v.marginalRate * 100) + '%</td></tr>'
+    + '<tr><td>Effective rate (tax &divide; gross income)</td><td class="num">' + eff + '%</td></tr></table>'
+    + '<p class="hint">Federal income tax only, standard deduction applied. 2027 brackets: IRS Rev. Proc. 2026-35.</p>';
+  r.classList.add('show');
+});
+</script>
+</body>
+</html>

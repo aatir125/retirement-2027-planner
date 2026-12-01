@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Security Benefit Estimator 2027 — Free</title>
+<meta name="description" content="Estimate your Social Security benefit (PIA) from your AIME with the 90/32/15 formula and verified 2026 and 2027 bend points.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Retirement 2027 Planner</a><span>Free 2027 retirement &amp; tax tools — no sign-up needed</span></header>
+<main>
+<div class="disclaimer">&#9888;&#65039; Educational only, not financial advice.</div>
+<h1>Social Security benefit estimator</h1>
+<p class="lead">Enter your average indexed monthly earnings (AIME) to estimate your monthly Social Security benefit at ages 62, 67 and 70.</p>
+
+<div class="card">
+<label for="aime">Your AIME — average indexed monthly earnings ($)</label>
+<input type="number" id="aime" value="6000" min="0" step="100">
+<p class="hint">AIME is your highest 35 years of earnings, indexed for wage growth, divided by 420 months. You can find your earnings record in your my Social Security account at ssa.gov/myaccount.</p>
+<label for="year">Year you turn 62 (sets your bend points)</label>
+<select id="year"><option value="2026">2026</option><option value="2027" selected>2027</option></select>
+<button id="calc">Estimate my benefit</button>
+</div>
+<div class="result" id="result"></div>
+<h2>How it works</h2>
+<p>Social Security turns your AIME into your primary insurance amount (PIA) — the monthly benefit you would get at full retirement age — with a three-slice formula: <strong>90%</strong> of AIME up to the first bend point, <strong>32%</strong> of AIME between the bend points, and <strong>15%</strong> of AIME above the second bend point. The bend points are fixed by the year you turn 62, not the year you claim. For 2027 they are <strong>$1,340 and $8,077</strong> (SSA, Cost-of-Living Increase and Other Determinations for 2027, 91 FR 67380, 26 Oct 2026); for 2026 they are <strong>$1,286 and $7,749</strong>. The PIA is rounded down to the nearest dime. Claiming early reduces it and delaying increases it: for people born in 1960 or later, full retirement age is 67, claiming at 62 pays 70% of the PIA and waiting until 70 pays 124%. This is a simplified estimator — it does not cover spousal or survivor benefits, the earnings test, COLA after age 62, or taxation of benefits.</p>
+<h2>Worked example</h2>
+<p>A worker who turns 62 in 2027 has an AIME of $6,000. PIA = 90% of $1,340 ($1,206.00) + 32% of ($6,000 &minus; $1,340) ($1,491.20) = <strong>$2,697.20</strong> a month at full retirement age. Claimed at 62 that pays about $1,888 a month; claimed at 70, about $3,344 a month, before cost-of-living adjustments.</p>
+<h2>Frequently asked questions</h2><ul class="faq"><li><strong>What is AIME?</strong><br>Average indexed monthly earnings: your highest 35 years of earnings, each year adjusted for wage growth, added up and divided by 420 months. Years with no earnings count as zero.</li><li><strong>Why does the year I turn 62 matter?</strong><br>The bend points for that year are locked in for your record. Delaying your claim to 70 earns delayed retirement credits on top of your PIA, but never moves you onto a later year's bend points.</li><li><strong>What is the Social Security wage base for 2027?</strong><br>$192,300 (2026: $184,500). Only earnings up to the wage base each year count toward Social Security — SSA, 91 FR 67380, 26 Oct 2026.</li><li><strong>Is this my exact benefit?</strong><br>No — it is a simplified estimate from the AIME you enter. Your exact benefit depends on your full earnings record, claiming age, COLA and other rules. Check your official estimate at ssa.gov/myaccount.</li><li><strong>Does working after 62 change my benefit?</strong><br>It can raise your AIME if the new earnings replace a lower year in your top 35, and SSA recalculates your benefit. The earnings test may also temporarily reduce benefits before full retirement age.</li></ul><h2>Sources</h2><ul class="sources"><li>SSA, Cost-of-Living Increase and Other Determinations for 2027, 91 FR 67380 (26 Oct 2026) — 2027 bend points $1,340 / $8,077 and wage base $192,300.</li><li>SSA, Cost-of-Living Increase and Other Determinations for 2026, 90 FR 49047 (3 Nov 2025) — 2026 bend points $1,286 / $7,749 and wage base $184,500.</li><li>SSA, Benefit Formula Bend Points and Primary Insurance Amount formula (ssa.gov/oact/cola/bendpoints.html, ssa.gov/oact/cola/piaformula.html).</li></ul>
+</main>
+<footer><p><strong>Educational only, not financial advice.</strong> Figures are from the IRS and SSA sources cited on each page. Check the official source before acting.</p><p><a href="index.html">&larr; Back to all 2027 retirement tools</a></p></footer>
+<script src="tools.js"></script>
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var aime = parseFloat(document.getElementById('aime').value);
+  var year = parseInt(document.getElementById('year').value, 10);
+  var r = document.getElementById('result');
+  if (isNaN(aime) || aime < 0) { r.innerHTML = '<p>Please enter an AIME of $0 or more.</p>'; r.classList.add('show'); return; }
+  var v = RetirementTools.pia(aime, year);
+  r.innerHTML = '<p>Your estimated primary insurance amount (monthly benefit at full retirement age 67):</p>'
+    + '<div class="big">' + RetirementTools.money(v.pia) + ' <small>per month</small></div>'
+    + '<p>That replaces ' + Math.round(v.replacementRate * 100) + '% of your AIME. Bend points used (' + year + '): $' + v.bendPoints[0].toLocaleString() + ' and $' + v.bendPoints[1].toLocaleString() + '.</p>'
+    + '<table><tr><th>If you claim at age</th><th class="num">Monthly benefit</th></tr>'
+    + '<tr><td>62 (earliest)</td><td class="num">' + RetirementTools.money(RetirementTools.benefitAtClaimAge(v.pia, 62)) + '</td></tr>'
+    + '<tr><td>67 (full retirement age)</td><td class="num">' + RetirementTools.money(v.pia) + '</td></tr>'
+    + '<tr><td>70 (latest, maximum)</td><td class="num">' + RetirementTools.money(RetirementTools.benefitAtClaimAge(v.pia, 70)) + '</td></tr></table>'
+    + '<p class="hint">Simplified estimate for someone born in 1960 or later (FRA 67). Bend points: SSA 91 FR 67380 (2027) / 90 FR 49047 (2026). Check your official estimate at ssa.gov/myaccount.</p>';
+  r.classList.add('show');
+});
+</script>
+</body>
+</html>

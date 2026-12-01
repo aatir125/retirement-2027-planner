@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RMD Calculator — Required Minimum Distribution 2027 — Free</title>
+<meta name="description" content="Calculate your required minimum distribution (RMD) with the IRS Uniform Lifetime Table, ages 73-90. Age 73/75 rules explained.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Retirement 2027 Planner</a><span>Free 2027 retirement &amp; tax tools — no sign-up needed</span></header>
+<main>
+<div class="disclaimer">&#9888;&#65039; Educational only, not financial advice.</div>
+<h1>RMD calculator</h1>
+<p class="lead">Find your required minimum distribution from your 31 December balance and your age, using the IRS Uniform Lifetime Table.</p>
+
+<div class="card">
+<label for="balance">Account balance on 31 December last year ($)</label>
+<input type="number" id="balance" value="500000" min="0" step="1000">
+<label for="age">Your age this year</label>
+<input type="number" id="age" value="73" min="72" max="120">
+<p class="hint">Use the age you reach on your birthday this year.</p>
+<button id="calc">Calculate my RMD</button>
+</div>
+<div class="result" id="result"></div>
+<h2>How it works</h2>
+<p>Your required minimum distribution (RMD) is your account balance on 31 December of last year divided by the distribution period for your age this year, from the IRS Uniform Lifetime Table (Table III in IRS Publication 590-B, Appendix B). RMD = balance &divide; factor. The table has applied unchanged since 2022. The main exception: if your spouse is your sole beneficiary and is more than 10 years younger than you, use the Joint and Last Survivor Table (Table II) instead — it gives a smaller RMD.</p>
+<h2>When do RMDs start?</h2>
+<p>Under SECURE 2.0, RMDs start at <strong>age 73</strong> if you reach age 72 after 31 December 2022 and age 73 before 1 January 2033 — in practice, people born from 1951 through 1959. They start at <strong>age 75</strong> if you reach age 74 after 31 December 2032 — people born in 1960 or later. Your first RMD can wait until 1 April of the year after you reach your starting age, but then you take two RMDs that year. Every later RMD is due by 31 December. Roth IRAs have no RMDs while the owner is alive. Missing an RMD costs a 25% excise tax on the shortfall, cut to 10% if you correct it within two years (Form 5329).</p>
+<h2>Uniform Lifetime Table, ages 73–90</h2>
+<table>
+<tr><th>Age</th><th class="num">Factor</th><th>Age</th><th class="num">Factor</th><th>Age</th><th class="num">Factor</th></tr>
+<tr><td>73</td><td class="num">26.5</td><td>79</td><td class="num">21.1</td><td>85</td><td class="num">16.0</td></tr>
+<tr><td>74</td><td class="num">25.5</td><td>80</td><td class="num">20.2</td><td>86</td><td class="num">15.2</td></tr>
+<tr><td>75</td><td class="num">24.6</td><td>81</td><td class="num">19.4</td><td>87</td><td class="num">14.4</td></tr>
+<tr><td>76</td><td class="num">23.7</td><td>82</td><td class="num">18.5</td><td>88</td><td class="num">13.7</td></tr>
+<tr><td>77</td><td class="num">22.9</td><td>83</td><td class="num">17.7</td><td>89</td><td class="num">12.9</td></tr>
+<tr><td>78</td><td class="num">22.0</td><td>84</td><td class="num">16.8</td><td>90</td><td class="num">12.2</td></tr>
+</table>
+<p class="hint">Source: IRS Publication 590-B, Appendix B, Table III (Uniform Lifetime Table), in effect since 2022. The calculator also covers ages 72 and 91–120.</p>
+<h2>Worked example</h2>
+<p>Pat turns 73 in 2027 and had $500,000 in a Traditional IRA on 31 December 2026. The factor for age 73 is 26.5, so the RMD is $500,000 &divide; 26.5 = <strong>$18,867.92</strong>, about 3.77% of the balance. At age 75 the same $500,000 would require $500,000 &divide; 24.6 = $20,325.20.</p>
+<h2>Frequently asked questions</h2><ul class="faq"><li><strong>Which balance do I use?</strong><br>Your account balance on 31 December of last year. If you have several IRAs, work out the RMD for each one separately, then you may take the total from one or more of them.</li><li><strong>Do RMDs apply to Roth IRAs?</strong><br>No — Roth IRAs have no RMDs while the owner is alive. Traditional IRAs, 401(k)s, 403(b)s and similar accounts do.</li><li><strong>What happens if I miss an RMD?</strong><br>The shortfall is subject to a 25% excise tax, reduced to 10% if you correct it within two years. It is reported on Form 5329.</li><li><strong>Can I take more than the RMD?</strong><br>Yes. The RMD is a minimum, not a maximum. Extra withdrawals are taxed as ordinary income in the year you take them.</li><li><strong>Do I use my age now or the age I turn this year?</strong><br>The age you reach on your birthday this year — the distribution year.</li></ul><h2>Sources</h2><ul class="sources"><li>IRS Publication 590-B, Distributions from Individual Retirement Arrangements, Appendix B, Table III (Uniform Lifetime Table) — factors verified against 26 CFR 1.401(a)(9)-9(c). Table in effect since 2022.</li><li>IRS, Retirement plan and IRA required minimum distributions FAQs — starting ages 73 and 75 under SECURE 2.0 (26 U.S.C. 401(a)(9)(C)(v)).</li></ul>
+</main>
+<footer><p><strong>Educational only, not financial advice.</strong> Figures are from the IRS and SSA sources cited on each page. Check the official source before acting.</p><p><a href="index.html">&larr; Back to all 2027 retirement tools</a></p></footer>
+<script src="tools.js"></script>
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var bal = parseFloat(document.getElementById('balance').value);
+  var age = parseInt(document.getElementById('age').value, 10);
+  var r = document.getElementById('result');
+  if (isNaN(bal) || bal <= 0 || isNaN(age) || age < 72 || age > 120) { r.innerHTML = '<p>Please enter a balance above $0 and an age from 72 to 120.</p>'; r.classList.add('show'); return; }
+  var v = RetirementTools.rmd(bal, age);
+  r.innerHTML = '<p>Your required minimum distribution at age ' + age + ' (factor ' + v.factor + '):</p>'
+    + '<div class="big">' + RetirementTools.money(v.rmd) + ' <small>per year</small></div>'
+    + '<p>That is ' + v.pctOfBalance + '% of your 31 December balance. Formula: ' + RetirementTools.money(bal) + ' &divide; ' + v.factor + ' = ' + RetirementTools.money(v.rmd) + '.</p>'
+    + '<p class="hint">Uniform Lifetime Table, IRS Publication 590-B, Table III. RMDs are taxed as ordinary income (except any return of after-tax basis).</p>';
+  r.classList.add('show');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roth vs Traditional IRA / 401(k) Calculator — Free</title>
+<meta name="description" content="Compare Roth vs Traditional IRA and 401(k) after-tax value using your current and retirement tax brackets. Free, with 2027 IRS rates.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Retirement 2027 Planner</a><span>Free 2027 retirement &amp; tax tools — no sign-up needed</span></header>
+<main>
+<div class="disclaimer">&#9888;&#65039; Educational only, not financial advice.</div>
+<h1>Roth vs Traditional calculator</h1>
+<p class="lead">Will you keep more by paying tax now (Roth) or later (Traditional)? Enter your contribution and tax rates to compare the after-tax value.</p>
+
+<div class="card">
+<label for="contrib">Contribution (pre-tax dollars)</label>
+<input type="number" id="contrib" value="10000" min="0" step="100">
+<label for="years">Years until you use the money</label>
+<input type="number" id="years" value="30" min="1" max="50">
+<label for="ret">Expected annual return (%)</label>
+<input type="number" id="ret" value="7" min="0" max="15" step="0.5">
+<label for="now">Your tax rate now (%)</label>
+<input type="number" id="now" value="22" min="0" max="37" step="1">
+<label for="later">Your expected tax rate in retirement (%)</label>
+<input type="number" id="later" value="12" min="0" max="37" step="1">
+<button id="calc">Compare Roth vs Traditional</button>
+</div>
+<div class="result" id="result"></div>
+<h2>How it works</h2>
+<p>Take the same pre-tax amount in both cases. <strong>Traditional:</strong> the full amount goes in, grows tax-deferred, and you pay tax on the whole balance when you withdraw it. <strong>Roth:</strong> you pay tax on the contribution now, the rest goes in, and it grows tax-free — withdrawals in retirement are tax-free if the rules are met. The maths is: future value = contribution &times; (1 + return)<sup>years</sup>. Traditional after-tax value = future value &times; (1 &minus; retirement rate). Roth after-tax value = contribution &times; (1 &minus; current rate) &times; (1 + return)<sup>years</sup>. If your tax rate is the same now and in retirement, the two come out equal; the comparison turns on whether your rate will be higher or lower later. This is a simplified comparison — it ignores required minimum distributions, Roth IRA income limits, the five-year rule, and state taxes.</p>
+<h2>Worked example</h2>
+<p>You contribute $10,000, it grows at 7% a year for 30 years, your rate is 22% now and 12% in retirement. Future value: $10,000 &times; 1.07<sup>30</sup> = $76,122.55. Traditional after tax: $76,122.55 &times; (1 &minus; 0.12) = <strong>$66,987.84</strong>. Roth after tax: $10,000 &times; (1 &minus; 0.22) &times; 1.07<sup>30</sup> = <strong>$59,375.59</strong>. Traditional wins here, because the retirement rate (12%) is lower than today's rate (22%). Flip the rates — 12% now, 22% later — and Roth wins by the same logic.</p>
+<h2>Frequently asked questions</h2><ul class="faq"><li><strong>If my tax rate is the same in retirement, does it matter?</strong><br>On these simplified maths, no — both give the same after-tax value. Other factors then decide: RMDs apply to Traditional accounts, Roth withdrawals are tax-free, and Roth IRAs have income limits.</li><li><strong>Do Roth accounts have required minimum distributions?</strong><br>Roth IRAs have no RMDs while the owner is alive. Roth 401(k)s also have no RMDs for the owner under SECURE 2.0. Traditional IRAs and 401(k)s do.</li><li><strong>What tax rates should I enter?</strong><br>Use your marginal federal rate — the rate on your next dollar of income. For 2027, the brackets are 10%, 12%, 22%, 24%, 32%, 35% and 37% (IRS Rev. Proc. 2026-35). Our tax-bracket explorer can help you find yours.</li><li><strong>Is this financial advice?</strong><br>No. This is an educational comparison of two tax treatments using the rates you enter. It does not recommend Roth or Traditional for your situation.</li></ul><h2>Sources</h2><ul class="sources"><li>IRS Rev. Proc. 2026-35 (5 Nov 2026), announced in IR-2026-133 — 2027 federal tax rates 10%–37%.</li><li>IRS Publication 590-A — Traditional and Roth IRA rules, including income limits and the five-year rule.</li></ul>
+</main>
+<footer><p><strong>Educational only, not financial advice.</strong> Figures are from the IRS and SSA sources cited on each page. Check the official source before acting.</p><p><a href="index.html">&larr; Back to all 2027 retirement tools</a></p></footer>
+<script src="tools.js"></script>
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var c = parseFloat(document.getElementById('contrib').value);
+  var y = parseInt(document.getElementById('years').value, 10);
+  var rr = parseFloat(document.getElementById('ret').value) / 100;
+  var now = parseFloat(document.getElementById('now').value) / 100;
+  var later = parseFloat(document.getElementById('later').value) / 100;
+  var r = document.getElementById('result');
+  if (isNaN(c) || c <= 0 || isNaN(y) || y < 1) { r.innerHTML = '<p>Please enter a contribution above $0 and at least 1 year.</p>'; r.classList.add('show'); return; }
+  var v = RetirementTools.rothVsTraditional(c, y, rr, now, later);
+  r.innerHTML = '<p>After ' + y + ' years at ' + (rr * 100) + '% a year:</p>'
+    + '<table><tr><th></th><th class="num">Traditional</th><th class="num">Roth</th></tr>'
+    + '<tr><td>Value before tax</td><td class="num">' + RetirementTools.money(v.futureValuePreTax) + '</td><td class="num">' + RetirementTools.money(v.futureValuePreTax) + '</td></tr>'
+    + '<tr><td>Tax paid</td><td class="num">' + RetirementTools.money(v.traditionalTaxPaid) + ' in retirement</td><td class="num">' + RetirementTools.money(v.rothTaxPaidNow) + ' now</td></tr>'
+    + '<tr><td><strong>After-tax value</strong></td><td class="num"><strong>' + RetirementTools.money(v.traditionalAfterTax) + '</strong></td><td class="num"><strong>' + RetirementTools.money(v.rothAfterTax) + '</strong></td></tr></table>'
+    + '<p><strong>' + (v.winner === 'Tie' ? 'Both come out equal at these rates.' : v.winner + ' comes out ahead by ' + RetirementTools.money(Math.abs(v.traditionalAfterTax - v.rothAfterTax)) + ' at the rates you entered.') + '</strong></p>'
+    + '<p class="hint">Simplified comparison. It ignores RMDs, Roth income limits, the five-year rule and state taxes.</p>';
+  r.classList.add('show');
+});
+</script>
+</body>
+</html>

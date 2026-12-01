@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roth Conversion Calculator 2026 vs 2027 — Free</title>
+<meta name="description" content="See how much room is left in the 12%, 22% and 24% brackets and what a Roth conversion would cost in federal tax. 2027 IRS brackets.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Retirement 2027 Planner</a><span>Free 2027 retirement &amp; tax tools — no sign-up needed</span></header>
+<main>
+<div class="disclaimer">&#9888;&#65039; Educational only, not financial advice.</div>
+<h1>Roth conversion calculator</h1>
+<p class="lead">Work out how much room is left in each tax bracket and what converting a given amount would cost in federal income tax.</p>
+
+<div class="card">
+<label for="income">Your taxable income before converting ($)</label>
+<input type="number" id="income" value="80000" min="0" step="1000">
+<p class="hint">Taxable income = income after the standard deduction or itemized deductions. For 2027 the standard deduction is $33,200 joint / $16,600 single (IRS Rev. Proc. 2026-35).</p>
+<label for="status">Filing status</label>
+<select id="status"><option value="single">Single</option><option value="joint" selected>Married filing jointly</option><option value="head">Head of household</option><option value="separate">Married filing separately</option></select>
+<label for="year">Tax year</label>
+<select id="year"><option value="2026">2026</option><option value="2027" selected>2027</option></select>
+<label for="amount">Amount you want to convert ($)</label>
+<input type="number" id="amount" value="24050" min="0" step="100">
+<button id="calc">Work out the conversion tax</button>
+</div>
+<div class="result" id="result"></div>
+<h2>How it works</h2>
+<p>A Roth conversion moves money from a Traditional IRA or 401(k) into a Roth account. The converted amount is added to your taxable income for that year and taxed at your ordinary rates. The key question is how much room you have left in each bracket: room = bracket top &minus; your taxable income. For 2027, married couples filing jointly pay 12% up to $104,050 of taxable income, 22% up to $218,250 and 24% up to $416,650 (IRS Rev. Proc. 2026-35, 5 Nov 2026). Converting more than the room in a bracket pushes the rest into the next, higher bracket. A conversion for 2026 must be <strong>finished by 31 December 2026</strong> — unlike IRA contributions, it cannot wait until the April filing deadline.</p>
+<h2>Worked example</h2>
+<p>A married couple filing jointly in 2027 has $80,000 of taxable income and converts $24,050. Room left in the 12% bracket: $104,050 &minus; $80,000 = $24,050, so the whole conversion is taxed at 12%: $24,050 &times; 0.12 = <strong>$2,886</strong>. If instead they converted $50,000, the first $24,050 would be taxed at 12% ($2,886) and the remaining $25,950 at 22% ($5,709), for a total of <strong>$8,595</strong>.</p>
+<h2>Frequently asked questions</h2><ul class="faq"><li><strong>When must a Roth conversion be done by?</strong><br>By 31 December of the tax year it counts for. A 2026 conversion must be finished by 31 December 2026; it cannot be done by the April 2027 filing deadline (IRS Publication 590-A).</li><li><strong>Does a conversion affect anything besides income tax?</strong><br>It can. Extra income can raise Medicare premiums (IRMAA), reduce credits, and affect the taxation of Social Security benefits. This calculator covers federal income tax only.</li><li><strong>Can I undo a Roth conversion?</strong><br>No. Recharacterizations of Roth conversions were ended by the Tax Cuts and Jobs Act — a conversion is permanent once done.</li><li><strong>Should I convert up to the top of the 12% or 22% bracket?</strong><br>That is a personal decision, not something this calculator recommends. Many people compare their current bracket with the bracket they expect in retirement, and convert only the amount that stays in the lower bracket.</li><li><strong>Do I pay state tax on a conversion too?</strong><br>Usually yes, if your state taxes income — but rates and rules vary by state. This tool calculates federal income tax only.</li></ul><h2>Sources</h2><ul class="sources"><li>IRS Rev. Proc. 2026-35, section 3.01 (5 Nov 2026), announced in IR-2026-133 — 2027 brackets: 12% top $104,050 joint / $52,025 single; 22% top $218,250 joint / $109,125 single; 24% top $416,650 joint / $208,325 single.</li><li>IRS Rev. Proc. 2025-32 — 2026 brackets for comparison.</li><li>IRS Publication 590-A — Roth conversion rules and the 31 December deadline.</li></ul>
+</main>
+<footer><p><strong>Educational only, not financial advice.</strong> Figures are from the IRS and SSA sources cited on each page. Check the official source before acting.</p><p><a href="index.html">&larr; Back to all 2027 retirement tools</a></p></footer>
+<script src="tools.js"></script>
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var income = parseFloat(document.getElementById('income').value);
+  var status = document.getElementById('status').value;
+  var year = parseInt(document.getElementById('year').value, 10);
+  var amount = parseFloat(document.getElementById('amount').value);
+  var r = document.getElementById('result');
+  if (isNaN(income) || income < 0 || isNaN(amount) || amount < 0) { r.innerHTML = '<p>Please enter amounts of $0 or more.</p>'; r.classList.add('show'); return; }
+  var room = RetirementTools.conversionRoom(income, status, year);
+  var tax = RetirementTools.conversionTax(amount, income, status, year);
+  var eff = amount > 0 ? (tax.extraTax / amount * 100).toFixed(1) : '0.0';
+  r.innerHTML = '<p>Room left before you leave each bracket (' + year + '):</p>'
+    + '<table><tr><th>Bracket</th><th class="num">Room left</th></tr>'
+    + '<tr><td>12% bracket</td><td class="num">' + RetirementTools.money(room['12%']) + '</td></tr>'
+    + '<tr><td>22% bracket</td><td class="num">' + RetirementTools.money(room['22%']) + '</td></tr>'
+    + '<tr><td>24% bracket</td><td class="num">' + RetirementTools.money(room['24%']) + '</td></tr></table>'
+    + '<p>Converting <strong>' + RetirementTools.money(amount) + '</strong> adds:</p>'
+    + '<div class="big">' + RetirementTools.money(tax.extraTax) + ' <small>extra federal tax (' + eff + '% of the conversion)</small></div>'
+    + '<p>Tax on your income before converting: ' + RetirementTools.money(tax.taxBefore) + '. After converting: ' + RetirementTools.money(tax.taxAfter) + '. Your marginal rate after the conversion: ' + Math.round(tax.marginalRateAfter * 100) + '%.</p>'
+    + '<p class="hint">Federal income tax only. A conversion must be finished by 31 December of the tax year. 2027 brackets: IRS Rev. Proc. 2026-35.</p>';
+  r.classList.add('show');
+});
+</script>
+</body>
+</html>

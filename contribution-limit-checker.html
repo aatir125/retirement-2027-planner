@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 401(k) & IRA Contribution Limit Checker — Free</title>
+<meta name="description" content="Check your 2026 vs 2027 401(k) and IRA contribution limits, including age 50+ and age 60-63 catch-ups. IRS figures, free.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><a href="index.html">Retirement 2027 Planner</a><span>Free 2027 retirement &amp; tax tools — no sign-up needed</span></header>
+<main>
+<div class="disclaimer">&#9888;&#65039; Educational only, not financial advice.</div>
+<h1>401(k) & IRA contribution limit checker</h1>
+<p class="lead">Enter your age and plan type to see how much you may contribute in 2026 and 2027, including catch-up contributions.</p>
+
+<div class="card">
+<label for="age">Your age</label>
+<input type="number" id="age" value="55" min="18" max="100">
+<label for="plan">Plan type</label>
+<select id="plan"><option value="401k">401(k) — workplace plan</option><option value="ira">IRA — Traditional or Roth</option></select>
+<button id="calc">Check my limits</button>
+</div>
+<div class="result" id="result"></div>
+<h2>How it works</h2>
+<p>Your total contribution limit is the base limit for the year plus a catch-up contribution if you are old enough. For a 401(k) in 2027 the base limit is <strong>$25,500</strong> (IRS Notice 2026-66, 12 Nov 2026), up from $24,500 in 2026. Workers age 50 and over may add <strong>$8,000</strong>; workers age 60–63 may add <strong>$11,250</strong> instead, under the SECURE 2.0 higher catch-up. For an IRA in 2027 the base limit is <strong>$7,500</strong> (2026: $7,000), with a $1,000 catch-up from age 50. IRA limits also depend on your income and whether you are covered by a workplace plan — this checker shows the headline limit only.</p>
+<h2>2026 vs 2027 limits</h2>
+<table>
+<tr><th>Limit</th><th class="num">2026</th><th class="num">2027</th></tr>
+<tr><td>401(k) employee base limit</td><td class="num">$24,500</td><td class="num">$25,500</td></tr>
+<tr><td>401(k) catch-up, age 50+</td><td class="num">$8,000</td><td class="num">$8,000</td></tr>
+<tr><td>401(k) catch-up, age 60–63</td><td class="num">$11,250</td><td class="num">$11,250</td></tr>
+<tr><td>IRA base limit</td><td class="num">$7,000</td><td class="num">$7,500</td></tr>
+<tr><td>IRA catch-up, age 50+</td><td class="num">$1,000</td><td class="num">$1,000</td></tr>
+</table>
+<p class="hint">2027 figures: IRS IR-2026-133 / Rev. Proc. 2026-35 and IRS Notice 2026-66. 2026 figures: IRS Rev. Proc. 2025-32 / IRS Notice 2024-80.</p>
+<h2>Worked example</h2>
+<p>Maria is 55 in 2027 and has a 401(k) at work. Her limit is $25,500 + $8,000 = <strong>$33,500</strong>. If she were 62, the age 60–63 catch-up would apply instead: $25,500 + $11,250 = <strong>$36,750</strong>. If she also has an IRA, she could put up to $7,500 + $1,000 = <strong>$8,500</strong> in it, subject to IRA income limits.</p>
+<h2>Frequently asked questions</h2><ul class="faq"><li><strong>Does the 401(k) limit include my employer's match?</strong><br>No. The $25,500 limit (2027) is for your own elective deferrals only. Employer matching and profit-sharing contributions have a separate, higher overall limit.</li><li><strong>Can I contribute to a 401(k) and an IRA in the same year?</strong><br>Yes. The limits are separate, so you can max out both, as long as you meet the IRA income rules and have enough earned income.</li><li><strong>When is the deadline to contribute for 2027?</strong><br>401(k) contributions come out of your paycheck during 2027. IRA contributions for 2027 can be made until 15 April 2028.</li><li><strong>What is the age 60–63 catch-up?</strong><br>SECURE 2.0 lets workers age 60, 61, 62 or 63 contribute a larger catch-up — $11,250 in 2026 and 2027 — instead of the usual $8,000 age-50 catch-up.</li></ul><h2>Sources</h2><ul class="sources"><li>IRS news release IR-2026-133 (5 Nov 2026) and Rev. Proc. 2026-35 — 2027 inflation adjustments.</li><li>IRS Notice 2026-66 (12 Nov 2026) — 2027 cost-of-living adjustments for retirement plans: 401(k) $25,500, IRA $7,500.</li><li>IRS Notice 2024-80 — 2026 limits: 401(k) $24,500, IRA $7,000.</li></ul>
+</main>
+<footer><p><strong>Educational only, not financial advice.</strong> Figures are from the IRS and SSA sources cited on each page. Check the official source before acting.</p><p><a href="index.html">&larr; Back to all 2027 retirement tools</a></p></footer>
+<script src="tools.js"></script>
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var age = parseInt(document.getElementById('age').value, 10);
+  var plan = document.getElementById('plan').value;
+  var r = document.getElementById('result');
+  if (isNaN(age) || age < 18 || age > 100) { r.innerHTML = '<p>Please enter an age between 18 and 100.</p>'; r.classList.add('show'); return; }
+  var a = RetirementTools.contributionLimit(plan, age, 2026);
+  var b = RetirementTools.contributionLimit(plan, age, 2027);
+  var name = plan === '401k' ? '401(k)' : 'IRA';
+  r.innerHTML = '<p>Your ' + name + ' limit at age ' + age + ':</p>'
+    + '<div class="big">' + RetirementTools.money(b.total) + ' <small>in 2027</small></div>'
+    + '<table><tr><th></th><th class="num">2026</th><th class="num">2027</th></tr>'
+    + '<tr><td>Base limit</td><td class="num">' + RetirementTools.money(a.base) + '</td><td class="num">' + RetirementTools.money(b.base) + '</td></tr>'
+    + '<tr><td>Catch-up (' + b.catchUpLabel + ')</td><td class="num">' + RetirementTools.money(a.catchUp) + '</td><td class="num">' + RetirementTools.money(b.catchUp) + '</td></tr>'
+    + '<tr><td><strong>Total you may contribute</strong></td><td class="num"><strong>' + RetirementTools.money(a.total) + '</strong></td><td class="num"><strong>' + RetirementTools.money(b.total) + '</strong></td></tr></table>'
+    + '<p class="hint">2027 figures: IRS IR-2026-133 / Rev. Proc. 2026-35 and IRS Notice 2026-66.</p>';
+  r.classList.add('show');
+});
+</script>
+</body>
+</html>
